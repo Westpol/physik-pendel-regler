@@ -37,7 +37,7 @@ class Controller:
             return self.uprightBoostForce
 
         if self.wasDown:
-            if abs(cartPos) < 0.1 and abs(cartVelocity) < 0.1:
+            if abs(cartPos) < 0.2 and abs(cartVelocity) < 0.2:
                 self.uprightBoost = True
             pAngle = (pAngle - math.pi) % (2 * math.pi)
             angleSetpoint = math.pi
