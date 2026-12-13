@@ -13,6 +13,7 @@ class Pendulum:
         self.pendulumMass = pendulumMass
         self.pendulumLength = pendulumLenght
         self.pr = pendulumRender.PendulumRenderer(1500, 1200, self.pendulumLength, 20)
+        self.latestForce = 0    # for debug info
 
         self.lastUpdate = time.time()
 
@@ -24,6 +25,8 @@ class Pendulum:
         if dt == 0:
             self.lastUpdate = now
             return
+
+        self.latestForce = force
 
         sin_theta = math.sin(self.angle)
         cos_theta = math.cos(self.angle)
@@ -49,7 +52,7 @@ class Pendulum:
 
         self.lastUpdate = now
 
-    def render(self) -> pygame.Surface:
+    def render(self, debug_mode: bool = False) -> pygame.Surface:
         BASE_SCALING = 400
         MAX_SCALING = 600
         MIN_SCALING = 50
@@ -65,7 +68,7 @@ class Pendulum:
 
         scaling = min(max(scaling, MIN_SCALING), MAX_SCALING)
 
-        return self.pr.render(self.angle, self.cartPosition * scaling, int(scaling))
+        return self.pr.render(self.angle, self.cartPosition * scaling, int(scaling), debug_mode, self.latestForce)
 
     def unpause(self):
         self.lastUpdate = time.time()
@@ -81,3 +84,6 @@ class Pendulum:
 
     def getCartVelocity(self) -> float:
         return self.cartVelocity
+
+    def getLatestForce(self) -> float:
+        return self.latestForce

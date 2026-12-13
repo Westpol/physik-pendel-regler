@@ -30,7 +30,7 @@ def drawPauseSymbol(state: bool):
 
 def renderScreen():
     global pendulum, control_switch, debug_switch, paused
-    screen.blit(pendulum.render(), (0, 0))
+    screen.blit(pendulum.render(debug_switch.getState()), (0, 0))
     screen.blit(control_switch.renderAll(), control_switch.getPos())
     screen.blit(debug_switch.renderAll(), debug_switch.getPos())
     drawPauseSymbol(paused)

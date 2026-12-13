@@ -10,7 +10,7 @@ class PendulumRenderer:
         self.ballRadius = ballRadius
         self.panel = pygame.Surface((self.width, self.height))
 
-    def render(self, angle: float, cartPos: float | int, scaling: int) -> pygame.Surface:
+    def render(self, angle: float, cartPos: float | int, scaling: int, debug_mode: bool = False, force: float = 0) -> pygame.Surface:
         self.panel.fill((50, 50, 50))      # reset screen
 
         cartPos += self.width // 2      # scale arguments to correct values
@@ -22,6 +22,11 @@ class PendulumRenderer:
 
         pygame.draw.rect(self.panel, (100, 100, 100), (100, self.height // 2 - 5, self.width - 200, 10))
         pygame.draw.rect(self.panel, (255, 0, 0), (cartPos - 40 // 2, self.height // 2 - 20 // 2, 40, 20), 0)   # draw cart
+
+        if debug_mode:
+            offset: int = 20
+            magnitude: int = int(force * 4)  # 400 pixels for full force magnitude
+            pygame.draw.line(self.panel, (0, 255, 0), (cartPos, self.height // 2 + offset), (cartPos + magnitude, self.height // 2 + offset), 3)
 
         pygame.draw.line(self.panel, (255, 255, 255), (cartPos, self.height // 2), (x, y), 2)   # draw pendulum
         pygame.draw.circle(self.panel, (255, 255, 255), (x, y), self.ballRadius)
