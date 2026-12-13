@@ -8,6 +8,8 @@ class Controller:
         self.pendulum = pendulum
         self.lastUpdate = time.time()
         self.wasDown: bool = False
+        self.uprightBoost: bool = False
+        self.uprightBoostForce: float = 1000
 
     def update(self) -> float:
         now = time.time()
@@ -28,7 +30,15 @@ class Controller:
 
         correctiveCommand: float = 0
 
+        if self.uprightBoost:
+            if angle < math.pi / 2 or angle > math.pi * 2 - (math.pi / 2):
+                self.wasDown = False
+                self.uprightBoost = False
+            return self.uprightBoostForce
+
         if self.wasDown:
+            if abs(cartPos) < 0.1 and abs(cartVelocity) < 0.1:
+                self.uprightBoost = True
             pAngle = (pAngle - math.pi) % (2 * math.pi)
             angleSetpoint = math.pi
 
@@ -67,10 +77,6 @@ class Controller:
             # correctiveCommand += (pAngle - angleSetpoint) * 100
             # correctiveCommand += velocity * 100
             self.wasDown = True
-
-        #print(correctiveCommand)
-        #print(1/(now - self.lastUpdate))
-        #print(angle < math.pi / 2 or angle > math.pi * 2 - (math.pi / 2))
 
         self.lastUpdate = now
 
