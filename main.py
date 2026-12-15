@@ -7,7 +7,7 @@ pygame.init()
 
 screen = pygame.display.set_mode((1500, 1300))
 
-pendulum = pendulum.Pendulum(cartMass=5)
+pendulum = pendulum.Pendulum(cartMass=5, startAngle=3.14159)
 controller = controller.Controller(pendulum)
 
 clock = pygame.time.Clock()
@@ -15,7 +15,7 @@ clock = pygame.time.Clock()
 maxForce = 100
 correction = 0
 
-control_switch = controlSwitch.controlSwitch(30, 1200, "Controller", state=True)
+control_switch = controlSwitch.controlSwitch(30, 1200, "Controller", state=False)
 debug_switch = controlSwitch.controlSwitch(150, 1200, "Debug", state=False)
 
 paused: bool = False
